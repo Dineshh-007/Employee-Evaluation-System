@@ -8,8 +8,6 @@ class Employee:
         self.teamwork = teamwork
         self.score = self.calculate_score()
         self.rating = self.assign_rating()
-
-    # Calculate weighted performance score
     def calculate_score(self):
         return (
             self.productivity * 0.5 +
@@ -17,7 +15,6 @@ class Employee:
             self.teamwork * 0.2
         )
 
-    # Assign rating based on score
     def assign_rating(self):
         if self.score >= 90:
             return "Excellent"
@@ -29,18 +26,16 @@ class Employee:
             return "Poor"
 
 
-# ---------------- Sample Employee Data ---------------- #
 
 employees = [
-    Employee(101, "Alice", "IT", 95, 90, 88),
-    Employee(102, "Bob", "HR", 80, 85, 75),
-    Employee(103, "Charlie", "IT", 92, 96, 90),
-    Employee(104, "David", "Finance", 70, 72, 68),
-    Employee(105, "Eva", "HR", 98, 95, 97),
-    Employee(106, "Frank", "Finance", 60, 65, 70)
+    Employee(101, "Dinesh", "IT", 95, 90, 88),
+    Employee(102, "Trissur", "HR", 80, 85, 75),
+    Employee(103, "Raghul", "IT", 92, 96, 90),
+    Employee(104, "Boophesh", "Finance", 70, 72, 68),
+    Employee(105, "Iniyan", "HR", 98, 95, 97),
+    Employee(106, "Laksh", "Finance", 60, 65, 70)
 ]
 
-# ---------------- Display Employee Details ---------------- #
 
 print("=" * 75)
 print("{:<5} {:<10} {:<12} {:<10} {:<10}".format(
@@ -56,8 +51,6 @@ for emp in employees:
         emp.rating
     ))
 
-# ---------------- Top 3 Employees ---------------- #
-
 print("\nTop 3 Employees")
 
 sorted_employees = sorted(
@@ -71,8 +64,6 @@ for i in range(3):
     print(
         f"{i+1}. {emp.name} ({emp.department}) - Score: {emp.score:.2f}"
     )
-
-# ---------------- Department-wise Average ---------------- #
 
 department_scores = {}
 
